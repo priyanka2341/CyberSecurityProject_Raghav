@@ -1,0 +1,38 @@
+{% extends 'base.html'%}
+{% block content%}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>frequently asked question</title>
+    <link rel="stylesheet" href="{%static 'css/bootstrap.min.css' %}">
+</head>
+<body style="background-color: #dedada;">
+<div class="row mt-3 mb-3">
+    <div class="col-2"></div>
+    <div class="col-8 card shadow mt-5 mb-5">
+        <center>
+            <img src="{% static 'images/faq.jpg' %}">
+            <h3 class="p-5" data-aos="fade-left">FREQUENTLY ASKED QUESTIONS</h3>
+        </center>
+        {% for i in data %}
+        <div class="accordion accordion-flush" id="accordionFlushExample">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapse{{ forloop.counter }}" aria-expanded="false" aria-controls="flush-collapse{{ forloop.counter }}">
+                        <span class="accordion-icon"><i class="fas fa-plus"></i></span>
+                        {{ i.que }}
+                    </button>
+                </h2>
+                <div id="flush-collapse{{ forloop.counter }}" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body">{{ i.ans }}</div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    <div class="col-2"></div>
+</div>
+</div>
+{% endblock %}   

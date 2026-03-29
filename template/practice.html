@@ -1,0 +1,124 @@
+{% extends 'sidebar.html' %}
+{% block content %}
+
+<style type="text/css">
+		
+
+.cc{background: rgba(0, 0, 0, 0.50);}
+/*.chatbot{position: fixed;bottom: 0;right:0;color:white}
+<style>*/
+      #chatbot-container {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background-color: #fff;
+        width: 300px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        /* Add additional styling as needed */
+        display: none; /* Initially hidden */
+    }
+
+    #chat-container {
+        max-height: 300px; /* Adjust as needed */
+        overflow-y: auto; /* Enable vertical scrolling */
+        padding: 10px;
+    }
+
+    #chat-form {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+    }
+
+    #chat-form input[type="text"] {
+        flex: 1;
+        margin-right: 10px;
+    }
+
+    #chat-form button {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    /* CSS for chatbot toggle button */
+    #chatbot-toggle-button {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+	</style>
+<!-- Chatbot toggle button -->
+<button id="chatbot-toggle-button">Chat</button>
+
+<!-- Chatbot container -->
+<div id="chatbot-container">
+    <div id="chat-container">
+        <!--Previous chat messages will be displayed here -->
+    </div> 
+
+
+
+    <form id="chat-form">
+        <input type="text" id="user-input" placeholder="Type your message...">
+        <button type="submit">Send</button>
+    </form>
+</div>
+
+<script>
+    // Function to toggle visibility of chatbot container
+    function toggleChatbot() {
+        var chatbotContainer = document.getElementById('chatbot-container');
+        chatbotContainer.style.display = (chatbotContainer.style.display === 'none') ? 'block' : 'none';
+    }
+
+    // Event listener for chatbot toggle button
+    document.getElementById('chatbot-toggle-button').addEventListener('click', toggleChatbot);
+
+    // Function to send user message and display bot response
+    function sendMessage(event) {
+        event.preventDefault();
+
+        var userInput = document.getElementById('user-input').value;
+        var chatContainer = document.getElementById('chat-container');
+        var messageElement = document.createElement('p');
+        messageElement.textContent = 'You: ' + userInput;
+        chatContainer.appendChild(messageElement);
+
+        // Call your backend API to get bot response and append it to chat container
+        fetch('/chat/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify({ 'message': userInput })
+        })
+        .then(response => response.json())
+        .then(data => {
+            var botResponseElement = document.createElement('p');
+            botResponseElement.textContent = 'Bot: ' + data.response;
+            chatContainer.appendChild(botResponseElement);
+        });
+
+        // Clear input field
+        document.getElementById('user-input').value = '';
+    }
+
+    // Attach sendMessage() function to form submission event
+    document.getElementById('chat-form').addEventListener('submit', sendMessage);
+</script>
+
+{% endblock %}

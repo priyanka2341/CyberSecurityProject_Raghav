@@ -1,0 +1,36 @@
+{% extends 'sidebar.html' %}
+{% block content %}
+{% load static %}
+<style>
+  table {
+      border-collapse: collapse;
+      width: 100%;
+  }
+  th, td {
+      border: 1px solid black;
+      padding: 8px;
+      text-align: left;
+  }
+</style>
+<div class="card p-5 mt-4" style="position:absolute;left:25%;width:70%">
+  <p style="font-size:30px;text-align: center;">ANTIVIRUS AND THEIR RESULTS <span style="color:red;font-size:20px">(Number Of Results: {{l|length}})</span></p>
+    <div>
+      <table>
+        <tr>
+          <th>Antivirus</th>
+          <th>Method</th>
+          <th>Engine</th>
+          <th>Category</th>
+          <th>Result</th>
+        </tr>
+        {% for key, value in l.items %} 
+        <tr>
+          <td>{{key}}</td>
+          {% for key, value in value.items %}
+          <td>{{value}}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </table>
+  </div>
+{% endblock %}
